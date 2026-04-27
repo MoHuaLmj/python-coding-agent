@@ -1,0 +1,40 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1e1e1e;
+  border-bottom: 1px solid #333;
+  padding: 0 16px;
+  height: 48px;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menuBtn {
+  color: #fff;
+}
+
+.title {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.center {
+  flex: 1;
+  max-width: 600px;
+  margin: 0 24px;
+}
+
+.search {
+  width: 100%;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+}

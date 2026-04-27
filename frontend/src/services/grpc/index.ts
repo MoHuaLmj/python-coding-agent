@@ -1,0 +1,1 @@
+export { grpcClient } from './client';

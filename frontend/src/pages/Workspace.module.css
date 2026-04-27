@@ -1,0 +1,34 @@
+.content {
+  height: 100%;
+}
+
+.main {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.editorArea {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.editorHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  background: #2d2d2d;
+  border-bottom: 1px solid #333;
+}
+
+.editorHeader :global(.ant-tabs) {
+  margin-bottom: 0;
+}
+
+.panelContainer {
+  flex: 1;
+  overflow: hidden;
+}
