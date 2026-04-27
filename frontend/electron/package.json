@@ -1,0 +1,12 @@
+{
+  "name": "coding-agent",
+  "version": "0.1.0",
+  "description": "Coding Agent Desktop Application",
+  "main": "electron/main.js",
+  "type": "module",
+  "author": "Coding Agent Team",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0"
+  }
+}
