@@ -1,0 +1,75 @@
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.tabs {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.tabs :global(.ant-tabs-nav) {
+  margin: 0;
+  background: #2d2d2d;
+}
+
+.tabs :global(.ant-tabs-tab) {
+  background: transparent;
+  border: none;
+  color: #858585;
+}
+
+.tabs :global(.ant-tabs-tab-active) {
+  background: #1e1e1e !important;
+  color: #fff !important;
+}
+
+.tabs :global(.ant-tabs-tab:hover) {
+  color: #fff;
+}
+
+.tabs :global(.ant-tabs-tab-remove) {
+  color: #666;
+}
+
+.tabs :global(.ant-tabs-tab-remove:hover) {
+  color: #fff;
+}
+
+.tabs :global(.ant-tabs-content) {
+  flex: 1;
+}
+
+.tabs :global(.ant-tabs-tabpane) {
+  height: 100%;
+}
+
+.tabLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.closeIcon {
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+.closeIcon:hover {
+  opacity: 1;
+}
+
+.editorWrapper {
+  height: 100%;
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #666;
+  background: #1e1e1e;
+}

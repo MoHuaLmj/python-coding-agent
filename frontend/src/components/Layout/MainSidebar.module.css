@@ -1,0 +1,49 @@
+.sider {
+  background: #252526 !important;
+  border-right: 1px solid #333;
+}
+
+.tabs {
+  height: 100%;
+}
+
+.tabs :global(.ant-tabs-nav) {
+  margin: 0;
+  padding: 8px 8px 0;
+  background: #2d2d2d;
+}
+
+.tabs :global(.ant-tabs-tab) {
+  color: #858585;
+  font-size: 12px;
+}
+
+.tabs :global(.ant-tabs-tab-active) {
+  color: #fff;
+}
+
+.tabs :global(.ant-tabs-ink-bar) {
+  background: #007acc;
+}
+
+.tabContent {
+  padding: 8px;
+  height: calc(100% - 40px);
+  overflow: auto;
+}
+
+.tree {
+  background: transparent;
+}
+
+.tree :global(.ant-tree-node-content-wrapper) {
+  color: #cccccc;
+}
+
+.tree :global(.ant-tree-node-content-wrapper:hover) {
+  background: #2a2d2e;
+}
+
+.tree :global(.ant-tree-iconEle) {
+  color: #858585;
+}
