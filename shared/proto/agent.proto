@@ -1,0 +1,154 @@
+syntax = "proto3";
+
+package coding_agent;
+
+message Message {
+  string id = 1;
+  string role = 2;
+  string content = 3;
+  int64 timestamp = 4;
+  map<string, string> metadata = 5;
+}
+
+message Task {
+  string id = 1;
+  string type = 2;
+  string status = 3;
+  string description = 4;
+  repeated Step steps = 5;
+  int32 current_step = 6;
+  string error = 7;
+}
+
+message Step {
+  int32 index = 1;
+  string tool = 2;
+  string action = 3;
+  string args_json = 4;
+  string status = 5;
+  string result_json = 6;
+  string error = 7;
+}
+
+service AgentService {
+  rpc CreateSession(CreateSessionRequest) returns (CreateSessionResponse);
+  rpc GetSession(GetSessionRequest) returns (GetSessionResponse);
+  rpc ListSessions(ListSessionsRequest) returns (ListSessionsResponse);
+  rpc DeleteSession(DeleteSessionRequest) returns (DeleteSessionResponse);
+  rpc SendMessage(SendMessageRequest) returns (SendMessageResponse);
+  rpc StreamMessages(StreamMessagesRequest) returns (stream Message);
+  rpc CreateTask(CreateTaskRequest) returns (CreateTaskResponse);
+  rpc GetTask(GetTaskRequest) returns (GetTaskResponse);
+  rpc CancelTask(CancelTaskRequest) returns (CancelTaskResponse);
+  rpc PauseTask(PauseTaskRequest) returns (PauseTaskResponse);
+  rpc ResumeTask(ResumeTaskRequest) returns (ResumeTaskResponse);
+  rpc GetAgentStatus(GetAgentStatusRequest) returns (GetAgentStatusResponse);
+  rpc ListActiveAgents(ListActiveAgentsRequest) returns (ListActiveAgentsResponse);
+}
+
+message CreateSessionRequest {
+  string project_path = 1;
+  map<string, string> options = 2;
+}
+
+message CreateSessionResponse {
+  string session_id = 1;
+  Session session = 2;
+}
+
+message Session {
+  string id = 1;
+  string project_path = 2;
+  string created_at = 3;
+  string updated_at = 4;
+  repeated Message messages = 5;
+  repeated Task tasks = 6;
+  SessionState state = 7;
+}
+
+message SessionState {
+  map<string, string> variables = 1;
+  repeated string active_agents = 2;
+}
+
+message GetSessionRequest { string session_id = 1; }
+message GetSessionResponse { Session session = 1; }
+
+message ListSessionsRequest {
+  int32 page = 1;
+  int32 page_size = 2;
+  string project_path = 3;
+}
+
+message ListSessionsResponse {
+  repeated Session sessions = 1;
+  int32 total = 2;
+}
+
+message DeleteSessionRequest { string session_id = 1; }
+message DeleteSessionResponse { bool success = 1; }
+
+message SendMessageRequest {
+  string session_id = 1;
+  string content = 2;
+  string type = 3;
+}
+
+message SendMessageResponse {
+  string message_id = 1;
+  bool needs_confirmation = 2;
+  repeated ConfirmationItem confirmations = 3;
+}
+
+message ConfirmationItem {
+  string step_index = 1;
+  string description = 2;
+  string tool = 3;
+  string args_preview = 4;
+}
+
+message StreamMessagesRequest {
+  string session_id = 1;
+  string from_message_id = 2;
+}
+
+message CreateTaskRequest {
+  string session_id = 1;
+  string type = 2;
+  string description = 3;
+  map<string, string> params = 4;
+}
+
+message CreateTaskResponse {
+  string task_id = 1;
+  Task task = 2;
+}
+
+message GetTaskRequest { string task_id = 1; }
+message GetTaskResponse { Task task = 1; }
+message CancelTaskRequest { string task_id = 1; }
+message CancelTaskResponse { bool success = 1; }
+message PauseTaskRequest { string task_id = 1; }
+message PauseTaskResponse { bool success = 1; }
+message ResumeTaskRequest { string task_id = 1; }
+message ResumeTaskResponse { bool success = 1; }
+
+message GetAgentStatusRequest { string agent_type = 1; }
+
+message GetAgentStatusResponse {
+  string agent_type = 1;
+  string status = 2;
+  string current_task_id = 3;
+  double cpu_usage = 4;
+  double memory_usage = 5;
+}
+
+message ListActiveAgentsRequest {}
+message ListActiveAgentsResponse { repeated AgentStatus agents = 1; }
+
+message AgentStatus {
+  string type = 1;
+  string status = 2;
+  string session_id = 3;
+  string current_task_id = 4;
+}

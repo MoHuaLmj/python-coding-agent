@@ -1,0 +1,181 @@
+syntax = "proto3";
+
+package coding_agent;
+
+service ToolService {
+  rpc FileRead(FileReadRequest) returns (FileReadResponse);
+  rpc FileWrite(FileWriteRequest) returns (FileWriteResponse);
+  rpc FileList(FileListRequest) returns (FileListResponse);
+  rpc FileSearch(FileSearchRequest) returns (FileSearchResponse);
+  rpc FileTree(FileTreeRequest) returns (FileTreeResponse);
+  rpc ShellExecute(ShellExecuteRequest) returns (ShellExecuteResponse);
+  rpc GitStatus(GitStatusRequest) returns (GitStatusResponse);
+  rpc GitLog(GitLogRequest) returns (GitLogResponse);
+  rpc GitDiff(GitDiffRequest) returns (GitDiffResponse);
+  rpc GitCommit(GitCommitRequest) returns (GitCommitResponse);
+  rpc TestRun(TestRunRequest) returns (TestRunResponse);
+}
+
+message FileReadRequest {
+  string file_path = 1;
+  int32 start_line = 2;
+  int32 end_line = 3;
+}
+
+message FileReadResponse {
+  bool success = 1;
+  string content = 2;
+  string error = 3;
+  FileInfo file_info = 4;
+}
+
+message FileInfo {
+  string path = 1;
+  int64 size = 2;
+  string modified_at = 3;
+  string created_at = 4;
+  string mime_type = 5;
+}
+
+message FileWriteRequest {
+  string file_path = 1;
+  string content = 2;
+  bool create_dirs = 3;
+}
+
+message FileWriteResponse { bool success = 1; string error = 2; }
+
+message FileListRequest {
+  string directory = 1;
+  bool recursive = 2;
+  repeated string exclude_patterns = 3;
+}
+
+message FileListResponse { repeated FileInfo files = 1; }
+
+message FileSearchRequest {
+  string directory = 1;
+  string pattern = 2;
+  bool case_sensitive = 3;
+  bool regex = 4;
+  repeated string file_types = 5;
+}
+
+message FileSearchResponse { repeated SearchMatch matches = 1; }
+
+message SearchMatch {
+  string file_path = 1;
+  int32 line_number = 2;
+  string line_content = 3;
+  int32 column_start = 4;
+  int32 column_end = 5;
+}
+
+message FileTreeRequest {
+  string root_path = 1;
+  int32 max_depth = 2;
+  repeated string exclude_patterns = 3;
+}
+
+message FileTreeResponse { FileTreeNode root = 1; }
+
+message FileTreeNode {
+  string name = 1;
+  string path = 2;
+  bool is_directory = 3;
+  repeated FileTreeNode children = 4;
+}
+
+message ShellExecuteRequest {
+  string command = 1;
+  string working_directory = 2;
+  int32 timeout_seconds = 3;
+  map<string, string> env = 4;
+}
+
+message ShellExecuteResponse {
+  bool success = 1;
+  int32 exit_code = 2;
+  string stdout = 3;
+  string stderr = 4;
+  int64 duration_ms = 5;
+}
+
+message GitStatusRequest { string repo_path = 1; }
+
+message GitStatusResponse {
+  repeated GitFileStatus files = 1;
+  string current_branch = 2;
+  int32 ahead = 3;
+  int32 behind = 4;
+}
+
+message GitFileStatus {
+  string path = 1;
+  string status = 2;
+  bool staged = 3;
+}
+
+message GitLogRequest {
+  string repo_path = 1;
+  int32 max_count = 2;
+  string branch = 3;
+}
+
+message GitLogResponse { repeated GitCommit commits = 1; }
+
+message GitCommit {
+  string hash = 1;
+  string message = 2;
+  string author = 3;
+  string email = 4;
+  string date = 5;
+}
+
+message GitDiffRequest {
+  string repo_path = 1;
+  string target = 2;
+  bool staged = 3;
+}
+
+message GitDiffResponse { repeated DiffChunk chunks = 1; }
+
+message DiffChunk {
+  string file_path = 1;
+  repeated DiffLine lines = 2;
+}
+
+message DiffLine {
+  string type = 1;
+  int32 old_line = 2;
+  int32 new_line = 3;
+  string content = 4;
+}
+
+message GitCommitRequest {
+  string repo_path = 1;
+  string message = 2;
+  bool amend = 3;
+}
+
+message GitCommitResponse { bool success = 1; string hash = 2; string error = 3; }
+
+message TestRunRequest {
+  string project_path = 1;
+  repeated string test_paths = 2;
+  map<string, string> options = 3;
+}
+
+message TestRunResponse {
+  bool success = 1;
+  repeated TestResult results = 2;
+  string summary = 3;
+}
+
+message TestResult {
+  string name = 1;
+  string status = 2;
+  int64 duration_ms = 3;
+  string error_message = 4;
+  string stack_trace = 5;
+}
