@@ -78,17 +78,46 @@ class BaseAgent(ABC):
         """Execute the plan using tools."""
         pass
 
-    async def execute(self, task: AgentTask) -> dict[str, Any]:
-        """Execute a task end-to-end."""
+    async def execute(self, context: dict[str, Any]) -> dict[str, Any]:
+        """Execute a task end-to-end.
+
+        Args:
+            context: Dict containing:
+                - task: AgentTask or dict with task description
+                - tools: Tools dict
+                - history: Message history
+
+        Returns:
+            Result dict with success status, results, and plan
+        """
         self.status = AgentStatus.THINKING
+        task_data = context.get("task", {})
+        tools = context.get("tools", {})
+        history = context.get("history", [])
+
+        # Convert dict to AgentTask if needed
+        if isinstance(task_data, dict):
+            task = AgentTask(
+                id=task_data.get("id", ""),
+                type=task_data.get("type", ""),
+                description=task_data.get("description", ""),
+                status=task_data.get("status", "pending"),
+                steps=task_data.get("steps", []),
+                current_step=task_data.get("current_step", 0),
+                result=task_data.get("result"),
+                error=task_data.get("error"),
+            )
+        else:
+            task = task_data
+
         self._current_task = task
 
         try:
             # Think phase
             plan = await self.think({
                 "task": task,
-                "tools": self.tools,
-                "history": self._message_history,
+                "tools": tools,
+                "history": history,
             })
 
             # Act phase
